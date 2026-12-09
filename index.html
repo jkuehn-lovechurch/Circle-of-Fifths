@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle of fifths on guitar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly rehearsal handout for a worship team, clear and confident
+   IDEA: the guitar's own neck, rosewood board with pearl inlays, as a teaching chart
+   PICTURE: a clickable circle of fifths beside a full 14-fret fretboard that lights up
+   COLOUR and TYPE: white ground, rosewood board, red root, teal fifth, violet fourth; Barlow Condensed + Barlow
+   LAYOUT: title, then circle and rules side by side, fretboard full width, then three practical uses */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1d1a17,#efe9e1);--soft:light-dark(#5d5650,#b5ada3);
+--line:light-dark(#e6e1da,#2e2a26);--panel:light-dark(#f7f4f0,#1d1a17);
+--wood:#3a2417;--wood2:#2c1a10;--fret:#cfc6b8;--str:#e3dccf;--inlay:#efe6d2;
+--root:#e0482b;--fifth:#138f80;--fourth:#6e5fd3;--key:light-dark(#fff,#24201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:30px;font-weight:700;margin-bottom:16px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.lede{color:var(--soft);max-width:66ch;margin:10px 0 0;font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+#circle{width:100%;height:auto;display:block}
+#circle .k{cursor:pointer}
+#circle .k:focus-visible circle{stroke:var(--ink);stroke-width:3}
+#circle .k circle{transition:fill .25s}
+.rules{display:grid;gap:12px}
+.rule{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;background:var(--panel);border-radius:12px}
+.dot{width:18px;height:18px;border-radius:50%;margin-top:3px}
+.rule b{display:block;font-weight:600}
+.rule span{color:var(--soft)}
+.now{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;margin:0 0 4px}
+.now small{font-family:Barlow,sans-serif;font-size:15px;font-weight:500;color:var(--soft);margin-left:8px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible{outline:3px solid var(--fifth);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.board{margin-top:28px;background:var(--wood2);border-radius:16px;padding:18px 14px 10px}
+.scroll{overflow-x:auto}
+#neck{display:block;width:100%;min-width:640px;height:auto}
+.cap{color:var(--soft);font-size:14px;margin:10px 2px 0}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.use{border-top:3px solid var(--ink);padding-top:14px}
+.use p{margin:0;color:var(--soft)}
+.note{margin-top:28px;padding:14px 16px;background:var(--panel);border-radius:12px;color:var(--soft);font-size:15px}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}#circle{max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){#circle .k circle{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>The circle of fifths on a guitar fretboard</h1>
+<p class="lede">Pick a key on the circle. The fretboard lights up that note, its fifth (the next key clockwise) and its fourth (the next key counterclockwise), on every string. The arrows show the hand moves, and the shape is the same in every key.</p>
+
+<div class="top">
+<svg id="circle" viewBox="0 0 340 340" role="group" aria-label="Circle of fifths. Choose a key."></svg>
+<div>
+<p class="now" id="now" aria-live="polite">Key of C</p>
+<div class="rules">
+<div class="rule"><div class="dot" style="background:var(--root)"></div><div><b>Root: the key you picked</b><span>Shown on the A string with arrows leaving it.</span></div></div>
+<div class="rule"><div class="dot" style="background:var(--fifth)"></div><div><b>Fifth: one step clockwise</b><span>Next thinner string, 2 frets up. Or the next thicker string, same fret.</span></div></div>
+<div class="rule"><div class="dot" style="background:var(--fourth)"></div><div><b>Fourth: one step counterclockwise</b><span>Next thinner string, same fret.</span></div></div>
+<div class="rule"><div class="dot" style="background:var(--soft)"></div><div><b>The B string exception</b><span>Crossing from the G string to the B string? Add 1 fret.</span></div></div>
+</div>
+<div class="controls">
+<button id="ccw" aria-label="Move counterclockwise">← Counterclockwise</button>
+<button id="cw" aria-label="Move clockwise">Clockwise →</button>
+<button id="walk">Walk the circle</button>
+</div>
+</div>
+</div>
+
+<div class="board"><div class="scroll"><svg id="neck" viewBox="0 0 720 210" role="img" aria-label="Guitar fretboard, frets 0 to 14, with the root, fifth and fourth of the chosen key marked"></svg></div></div>
+<p class="cap">Strings run high e (top) to low E (bottom), as in tab. The bold notes with arrows are the main shape; faded notes are the same notes elsewhere on the neck.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Why it matters on a Sunday</h2>
+<div class="uses">
+<div class="use"><h3>Chord progressions</h3><p>The I, IV and V chords of any key are the key and its two neighbors on the circle. In G that's G, C and D: the red, violet and teal notes when G is selected.</p></div>
+<div class="use"><h3>Transposing on the fly</h3><p>Moving a song up a fifth means moving every chord one step clockwise. On the neck, that's the same shape moved to the next string or two frets up.</p></div>
+<div class="use"><h3>Key signatures</h3><p>Each step clockwise adds one sharp. Each step counterclockwise adds one flat. The circle's center shows the count for the selected key.</p></div>
+</div>
+<p class="note">Spelling note: the circle labels the 7 o'clock key Db, so F#'s fifth shows as "Db". In the key of F# it's properly called C#. Same fret, same sound.</p>
+</div></section>
+
+<script>
+{
+const MAJ=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+const MIN=['Am','Em','Bm','F#m','C#m','G#m','D#m','Bbm','Fm','Cm','Gm','Dm'];
+const SIG=['No sharps or flats','1 sharp','2 sharps','3 sharps','4 sharps','5 sharps','6 sharps','5 flats','4 flats','3 flats','2 flats','1 flat'];
+const STR=['e','B','G','D','A','E'],OPEN=[4,11,7,2,9,4];
+const NF=14,X0=72,X1=708,W=(X1-X0)/NF,Y0=22,SY=30;
+const NS='http://www.w3.org/2000/svg';
+const pcOf=i=>(i*7)%12,fx=f=>f===0?48:X0+(f-0.5)*W,sy=s=>Y0+s*SY;
+const css=v=>`var(--${v})`;
+let sel=0,timer=null;
+const C=document.getElementById('circle'),N=document.getElementById('neck');
+function el(tag,a,p,t){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e}
+function stopWalk(){if(timer){clearInterval(timer);timer=null;const b=document.getElementById('walk');b.textContent='Walk the circle';b.classList.remove('on')}}
+function setKey(i){sel=(i+12)%12;draw()}
+function drawCircle(){
+C.innerHTML='';const cx=170,cy=170,R=128,r2=80,nx=(sel+1)%12,pv=(sel+11)%12;
+el('circle',{cx,cy,r:R,fill:'none',stroke:css('line'),'stroke-width':2},C);
+for(let i=0;i<12;i++){
+const a=(-90+i*30)*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+const col=i===sel?'root':i===nx?'fifth':i===pv?'fourth':null;
+const g=el('g',{class:'k',tabindex:0,role:'button','aria-label':'Key of '+MAJ[i]+(i===sel?', selected':'')},C);
+g.addEventListener('click',()=>{stopWalk();setKey(i)});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopWalk();setKey(i)}});
+el('circle',{cx:x,cy:y,r:24,fill:col?css(col):css('key'),stroke:col?'none':css('line'),'stroke-width':1.5},g);
+el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-family':'Barlow Condensed, sans-serif','font-size':20,'font-weight':700,fill:col?'#fff':css('ink')},g,MAJ[i]);
+el('text',{x:cx+r2*Math.cos(a),y:cy+r2*Math.sin(a),'text-anchor':'middle','dominant-baseline':'central','font-size':13,fill:css('soft')},C,MIN[i]);
+}
+el('text',{x:cx,y:cy-12,'text-anchor':'middle','dominant-baseline':'central','font-family':'Barlow Condensed, sans-serif','font-size':30,'font-weight':700,fill:css('ink')},C,MAJ[sel]);
+el('text',{x:cx,y:cy+16,'text-anchor':'middle','dominant-baseline':'central','font-size':13,fill:css('soft')},C,SIG[sel]);
+}
+function drawNeck(){
+N.innerHTML='';
+el('rect',{x:X0,y:Y0-14,width:X1-X0,height:SY*5+28,rx:4,fill:css('wood')},N);
+el('rect',{x:X0-6,y:Y0-14,width:6,height:SY*5+28,fill:css('inlay')},N);
+for(let k=1;k<=NF;k++)el('line',{x1:X0+k*W,y1:Y0-14,x2:X0+k*W,y2:Y0+SY*5+14,stroke:css('fret'),'stroke-width':2.5},N);
+const mid=(sy(2)+sy(3))/2;
+[3,5,7,9].forEach(f=>el('circle',{cx:fx(f),cy:mid,r:6,fill:css('inlay'),opacity:.85},N));
+[sy(1)+SY/2,sy(3)+SY/2].forEach(y=>el('circle',{cx:fx(12),cy:y,r:6,fill:css('inlay'),opacity:.85},N));
+for(let s=0;s<6;s++){
+el('line',{x1:30,y1:sy(s),x2:X1,y2:sy(s),stroke:css('str'),'stroke-width':0.8+s*0.4},N);
+el('text',{x:14,y:sy(s),'text-anchor':'middle','dominant-baseline':'central','font-size':14,'font-weight':600,fill:'#d9cfc0'},N,STR[s]);
+}
+[3,5,7,9,12].forEach(f=>el('text',{x:fx(f),y:200,'text-anchor':'middle','font-size':13,fill:'#d9cfc0'},N,String(f)));
+el('text',{x:48,y:200,'text-anchor':'middle','font-size':13,fill:'#d9cfc0'},N,'Open');
+const nx=(sel+1)%12,pv=(sel+11)%12,rp=pcOf(sel),fp=pcOf(nx),qp=pcOf(pv),a=(rp-9+12)%12;
+const main=[[4,a],[3,a+2],[5,a],[3,a]];
+for(let s=0;s<6;s++)for(let f=0;f<=NF;f++){
+const pc=(OPEN[s]+f)%12;let c=null,l=null;
+if(pc===rp){c='root';l=MAJ[sel]}else if(pc===fp){c='fifth';l=MAJ[nx]}else if(pc===qp){c='fourth';l=MAJ[pv]}
+if(!c)continue;
+const key=main.some(([ms,mf])=>ms===s&&mf===f);
+const g=el('g',{opacity:key?1:.5},N);
+el('circle',{cx:fx(f),cy:sy(s),r:key?13:11,fill:css(c),stroke:key?'#fff':'none','stroke-width':2},g);
+el('text',{x:fx(f),y:sy(s),'text-anchor':'middle','dominant-baseline':'central','font-size':key?13:12,'font-weight':600,fill:'#fff'},g,l);
+}
+const ar=(p,q,col,dash)=>{const x1=fx(p[1]),y1=sy(p[0]),x2=fx(q[1]),y2=sy(q[0]),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d,ex=x2-ux*16,ey=y2-uy*16;
+el('line',{x1:x1+ux*15,y1:y1+uy*15,x2:ex,y2:ey,stroke:'#fff','stroke-width':3,'stroke-linecap':'round','stroke-dasharray':dash||'none'},N);
+const px=-uy,py=ux;el('polygon',{points:`${x2-ux*13},${y2-uy*13} ${ex-ux*5+px*5},${ey-uy*5+py*5} ${ex-ux*5-px*5},${ey-uy*5-py*5}`,fill:'#fff'},N)};
+ar(main[0],main[1]);ar(main[0],main[2],null,'5 4');ar(main[0],main[3]);
+}
+function draw(){drawCircle();drawNeck();
+document.getElementById('now').innerHTML=`Key of ${MAJ[sel]}<small>fifth ${MAJ[(sel+1)%12]} · fourth ${MAJ[(sel+11)%12]}</small>`}
+document.getElementById('cw').addEventListener('click',()=>{stopWalk();setKey(sel+1)});
+document.getElementById('ccw').addEventListener('click',()=>{stopWalk();setKey(sel-1)});
+document.getElementById('walk').addEventListener('click',e=>{if(timer){stopWalk();return}
+e.currentTarget.textContent='Stop';e.currentTarget.classList.add('on');setKey(sel+1);timer=setInterval(()=>setKey(sel+1),1400)});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))return;
+if(e.key==='ArrowRight'){stopWalk();setKey(sel+1)}else if(e.key==='ArrowLeft'){stopWalk();setKey(sel-1)}});
+draw();
+}
+</script>
+</body>
+</html>
